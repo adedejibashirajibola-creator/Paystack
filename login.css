@@ -1,0 +1,110 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("images/96703.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.box {
+    position: relative;
+    width: 400px;
+    min-height: 350px;
+    padding: 30px;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 15px 15px rgba(37, 4, 109, 0.3);
+}
+
+.box::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0%,
+        #25046d 15%,
+        transparent 70%
+    );
+    animation: spin 3s linear infinite;
+}
+
+.box::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: lightblue;
+    border-radius: 14px;
+}
+
+.box > * {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.box h4 {
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.box label {
+    display: block;
+    margin-bottom: 5px;
+    color: #222;
+    font-weight: 600;
+}
+
+.box input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+}
+
+.box input:focus {
+    border-color: #25046d;
+    box-shadow: 0 0 5px rgba(37, 4, 109, 0.3);
+}
+
+.box button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #25046d;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.box button:hover {
+    background: #3d0aa5;
+    transform: translateY(-2px);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 576px) {
+    .box {
+        width: 90%;
+        min-height: 350px;
+        padding: 25px;
+    }
+}
